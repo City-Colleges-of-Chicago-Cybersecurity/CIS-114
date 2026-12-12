@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weekly labs · CIS 114</title><link rel="stylesheet" href="styles.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Course"><a class="brand" href="index.html"><b aria-hidden="true">▥</b> CIS 114</a><div><a href="index.html#overview">Overview</a><a href="modules.html">Weekly labs</a><a href="project.html">Final project</a></div>
+</nav>
+</header>
+<main id="main">
+<section>
+<p class="kicker">Course workbook</p>
+<h1>Weekly <em>labs</em></h1>
+<p class="intro">Each week pairs a reading and discussion with a hands-on build. Keep your source, test evidence and writing together as the guide develops.</p>
+<p>Read the assigned chapters in the required textbook before each lab. See the <a href="index.html#grading">course grading breakdown</a> and your section syllabus for deadlines and submission instructions.</p>
+<details class="week" id="w01">
+<summary><small>Week 01</small> Set up your workstation</summary><div class="brief">
+<p class="kicker">Chapter 1</p>
+<h3>Run a Dart program and identify the device that will host a Flutter app.</h3>
+<p><strong>Lecture discussion</strong> · Dart runs your program from main(). Flutter adds a widget tree that describes a screen. Compare the terminal output of your Dart file with the screen drawn by the starter app. Which tool reports a missing target?</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Follow the Flutter setup guide for your operating system. Run flutter doctor and flutter devices. Choose a listed target. Create campus_guide with flutter create campus_guide, enter its directory and run flutter run.</li>
+<li>Create hello.dart with void main() { print("Welcome to campus"); } and run dart run hello.dart. Change the message and predict the new output.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Turn in the message output, a screenshot of the starter app and your chosen target. Crop personal paths from screenshots.</p></div>
+</details>
+<details class="week" id="w02">
+<summary><small>Week 02</small> Make a decision in Dart</summary><div class="brief">
+<p class="kicker">Chapters 2–3</p>
+<h3>Use types, null safety and branches to decide whether a campus stop is open.</h3>
+<p><strong>Lecture discussion</strong> · A range check has two boundaries. For a stop open from 9 until 17, hour >= 9 and hour &lt; 17 must both hold. Decide how the program should distinguish a closed stop from input it cannot interpret.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Represent opening and closing times as whole hours for a single day. Parse a text hour with int.tryParse. Reject missing values and hours outside 0–23.</li>
+<li>Treat opening time as inclusive and closing time as exclusive. Loop over five example inputs and print a result for each.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit your Dart file and a table of expected and actual results for 8, 9, 16, 17 and an invalid value when hours are 9–17.</p></div>
+</details>
+<details class="week" id="w03">
+<summary><small>Week 03</small> Filter a collection</summary><div class="brief">
+<p class="kicker">Chapters 4–5</p>
+<h3>Write a reusable function that selects matching stops from a list.</h3>
+<p><strong>Lecture discussion</strong> · A search function can return a new collection each time. Keep your source list intact so clearing the query restores the directory. Predict which items a query containing one space should return.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Start with Library, Lab and Garden. Write a function that accepts a list and a search string, trims the string and compares names without case sensitivity.</li>
+<li>Return every stop on a blank query. Print the original list after searching to check that the function preserved it.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit the function and output for a blank query, “la” and a query with zero matches. Explain your empty-query decision.</p></div>
+</details>
+<details class="week" id="w04">
+<summary><small>Week 04</small> Model a campus stop</summary><div class="brief">
+<p class="kicker">Chapters 6–7</p>
+<h3>Represent the information a guide needs using a Dart class.</h3>
+<p><strong>Lecture discussion</strong> · A class groups values that describe one thing. An ID can stay constant when the name changes. Which two stops could a user confuse if you used the display name as their only identifier?</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Give CampusStop a stable ID, name, category and optional caption. Instantiate three stops. Use a method or getter to produce a readable label.</li>
+<li>Sketch the browse and detail screens. Trace how a stop ID connects them. Write a 150-word proposal identifying a user, a task and one thing outside your scope.</li>
+</ol>
+<p><strong>Project checkpoint · 10 points</strong> · Submit the model, its printed labels, your sketches and the project proposal. Check that a missing caption leaves a readable label.</p></div>
+</details>
+<details class="week" id="w05">
+<summary><small>Week 05</small> Compose your first screen</summary><div class="brief">
+<p class="kicker">Chapters 8–11</p>
+<h3>Translate a paper layout into a Flutter widget tree.</h3>
+<p><strong>Lecture discussion</strong> · Flutter builds a screen by nesting widgets. A Scaffold supplies screen structure while a reusable card receives stop data through its constructor. Sketch the tree and mark the first node that needs to know a stop’s name.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>In lib/main.dart, build a MaterialApp with a Scaffold, a titled app bar and a body. Extract a stateless StopCard that takes one CampusStop.</li>
+<li>Render two different stops with the same widget. Change one stop in the model and hot reload. Label the parent and child widgets on a screenshot.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit the screen and widget tree. Show where data enters StopCard and where the name appears.</p></div>
+</details>
+<details class="week" id="w06">
+<summary><small>Week 06</small> Design with images</summary><div class="brief">
+<p class="kicker">Chapters 12–13</p>
+<h3>Arrange an image and text so a stop remains understandable on a narrow screen.</h3>
+<p><strong>Lecture discussion</strong> · A parent gives its child layout constraints. A child with a fixed height may clip a caption when text grows. Sketch the narrowest version of your card and identify the first element that should wrap.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Use an original or licensed photo, register its asset path under flutter/assets in pubspec.yaml and display it with Image.asset. Set a useful semantic label or mark a redundant image decorative.</li>
+<li>Place the title and caption below the image. Try a long title and enlarged text in portrait and landscape. Adjust wrapping or scrolling where needed.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit both layouts, media credit and a short explanation of one layout change. Check the asset still appears offline.</p></div>
+</details>
+<details class="week" id="w07">
+<summary><small>Week 07</small> Respond to a tap</summary><div class="brief">
+<p class="kicker">Chapters 14–16</p>
+<h3>Connect a user action to a visible change of state.</h3>
+<p><strong>Lecture discussion</strong> · The favorite flag is data. The button label is a representation of that data. Updating the flag inside setState schedules a rebuild. Trace which value the next build reads after one tap.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Add a labeled favorite button to a stop. Track its value in State and update it with setState. Show both a text label and an icon for the two states.</li>
+<li>Predict the initial display, then tap twice. Compare your prediction with the observed display. Identify what hot restart does to in-memory state.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit a before-and-after recording or screenshots and a three-row state trace.</p></div>
+</details>
+<details class="week" id="w08">
+<summary><small>Week 08</small> Validate user input</summary><div class="brief">
+<p class="kicker">Chapters 17 and 20</p>
+<h3>Accept a note and give the user a way to correct invalid input.</h3>
+<p><strong>Lecture discussion</strong> · Keep the draft separate from the saved note while a dialog is open. Save validates and commits the draft. Cancel discards it. Which value should the detail screen display after a failed save?</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Open a dialog containing a text field, Cancel and Save. Trim the input and require 1–80 characters. Keep a rejected draft visible with an explanatory message.</li>
+<li>Save one valid note and reopen it. Check whitespace, exactly 80 characters, 81 characters and Cancel.</li>
+</ol>
+<p><strong>Project checkpoint · 10 points</strong> · Submit your prototype and a short test report listing inputs, expected responses and observed responses.</p></div>
+</details>
+<details class="week" id="w09">
+<summary><small>Week 09</small> Build a searchable directory</summary><div class="brief">
+<p class="kicker">Chapters 18–19, 21</p>
+<h3>Render a changing collection and explain an empty result.</h3>
+<p><strong>Lecture discussion</strong> · A builder creates a row from the data at the displayed index. The index of a filtered row can differ from its position in the full list. Trace both positions for the first match after a search.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Use ListView.builder with six sample stops and reuse the search function. Derive the displayed items from your original collection each time the query changes.</li>
+<li>Add a clear-search action to the empty result. Search, clear and search again. Verify that the original six stops return in their original order.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit a short demonstration and explain how you avoid losing items while filtering.</p></div>
+</details>
+<details class="week" id="w10">
+<summary><small>Week 10</small> Connect browse and detail</summary><div class="brief">
+<p class="kicker">Chapters 22–24</p>
+<h3>Preserve a user’s place while moving between screens.</h3>
+<p><strong>Lecture discussion</strong> · Navigator maintains a stack of routes. Pushing a detail route leaves the list underneath it. Draw the stack before and after Back, and identify which route owns the search query.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Open a detail route from a selected row. Pass the selected stop, show its image and note, then return using the platform back action.</li>
+<li>Filter to two stops, open the second and go back. Test that both the detail ID and the restored filter match your expectations.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit an annotated navigation diagram and a recording of this round trip.</p></div>
+</details>
+<details class="week" id="w11">
+<summary><small>Week 11</small> Design a loading state</summary><div class="brief">
+<p class="kicker">Chapter 25</p>
+<h3>Move a slow operation off the immediate interaction path.</h3>
+<p><strong>Lecture discussion</strong> · A Future represents a result that becomes available later. A screen can describe waiting, success and failure explicitly. Draw the transitions that occur when a user retries after an error.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Implement a Future that returns sample stops after a short delay. Show progress while waiting, then the list. Add a test switch that makes the Future throw.</li>
+<li>Display an understandable error and a retry action. Trigger failure, switch to success and retry. Keep fetch initiation outside build so rebuilding does not restart it.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit evidence of loading, success and recovery plus a paragraph tracing when each state appears.</p></div>
+</details>
+<details class="week" id="w12">
+<summary><small>Week 12</small> Read structured data</summary><div class="brief">
+<p class="kicker">Chapter 26</p>
+<h3>Decode JSON into validated stop objects.</h3>
+<p><strong>Lecture discussion</strong> · Decoding JSON yields general-purpose values. Check each required field before constructing a typed CampusStop. Decide whether a missing optional caption should have the same effect as a missing ID.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Create a local JSON fixture with the fields used by CampusStop. Load it as an asset, decode the list and validate required fields before constructing objects.</li>
+<li>Try an empty list, a missing name and malformed JSON. Give each outcome a deliberate UI response. Explain how the loader would change for an HTTP response.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit the fixture, parser and a table describing all three outcomes.</p></div>
+</details>
+<details class="week" id="w13">
+<summary><small>Week 13</small> Remember a preference</summary><div class="brief">
+<p class="kicker">Chapter 27</p>
+<h3>Restore a small user preference after a full app restart.</h3>
+<p><strong>Lecture discussion</strong> · In-memory state ends with the running process. A stored ID lets the app look up the stop on a later launch. Predict the display if the stop list changes between sessions.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Add shared_preferences with flutter pub add shared_preferences. Use its documented asynchronous preferences API to store a favorite stop ID when toggled and read it on startup.</li>
+<li>Test a fresh launch, save, close and relaunch, then clear and relaunch. Handle a saved ID whose stop no longer exists.</li>
+</ol>
+<p><strong>Weekly lab · 10 points</strong> · Submit the test sequence with observations and explain why an ID works better here than a list position.</p></div>
+</details>
+<details class="week" id="w14">
+<summary><small>Week 14</small> Make the guide accessible</summary><div class="brief">
+<p class="kicker">Review 12–17</p>
+<h3>Combine media, interaction and an equivalent text experience.</h3>
+<p><strong>Lecture discussion</strong> · A caption communicates visual content. A control label communicates an action. Ask a partner to describe the tour using only its spoken labels, then compare that experience with the visual one.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Add a user-controlled photo tour to one stop with at least two credited images, descriptive captions and labeled Previous and Next controls. Define what happens at each end.</li>
+<li>Ask a peer to find a stop and complete the tour. Repeat with large text and screen reader navigation. Record the first point of confusion and revise it.</li>
+</ol>
+<p><strong>Project checkpoint · 10 points</strong> · Submit the media credits, a 150-word usability memo and before-and-after evidence of the revision.</p></div>
+</details>
+<details class="week" id="w15">
+<summary><small>Week 15</small> Test the release candidate</summary><div class="brief">
+<p class="kicker">Review 18–27</p>
+<h3>Turn a user journey into repeatable regression checks.</h3>
+<p><strong>Lecture discussion</strong> · A unit test isolates a pure function. A widget test checks rendered behavior after an interaction. Choose which kind would catch a broken filter and which would catch a missing empty-state message.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Write a Dart unit test for search and a Flutter widget test for one visible state transition. Run flutter analyze and flutter test. Record the commands and results.</li>
+<li>Run the complete browse, view tour, favorite and relaunch flow on a phone or mobile emulator. Also test a second screen size. Log one defect, its fix and the retest.</li>
+</ol>
+<p><strong>Project checkpoint · 10 points</strong> · Submit a test matrix with target, steps, expected result, actual result and evidence. Document any open issue.</p></div>
+</details>
+<details class="week" id="w16">
+<summary><small>Week 16</small> Demonstrate and hand off</summary><div class="brief">
+<p class="kicker">Review your project notes</p>
+<h3>Explain a complete mobile app to a new user and another developer.</h3>
+<p><strong>Lecture discussion</strong> · A handoff succeeds when another person can reproduce the result. Ask a classmate to run your documented steps, record the first unclear instruction and revise it before the demo.</p>
+<h4>Laboratory</h4>
+<ol>
+<li>Follow the final project brief. Launch from a clean project checkout using your own setup instructions. Demonstrate the main task, an edge case and the restored preference.</li>
+<li>Give a three-minute demo. Explain one Flutter design choice by pointing to the widget and the Dart code behind it.</li>
+</ol>
+<p><strong>Final project · 50 points</strong> · Submit the runnable project, setup guide, test report, media credits and a 250-word reflection on one tradeoff and your next revision.</p></div>
+</details>
+<p><a href="project.html">Open the final project brief and rubric</a></p>
+</section><script>
+function openLinkedWeek() {
+  const week = document.getElementById(location.hash.slice(1));
+  if (week && week.matches('details.week')) { week.open = true; week.scrollIntoView(); }
+}
+window.addEventListener('hashchange', openLinkedWeek);
+openLinkedWeek();
+</script>
+</main>
+<footer>City Colleges of Chicago <span>CIS 114 · Mobile Application Development</span></footer></body></html>

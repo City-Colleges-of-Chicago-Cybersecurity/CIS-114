@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Final project · CIS 114</title><link rel="stylesheet" href="styles.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Course"><a class="brand" href="index.html"><b aria-hidden="true">▥</b> CIS 114</a><div><a href="index.html#overview">Overview</a><a href="modules.html">Weekly labs</a><a href="project.html">Final project</a></div>
+</nav>
+</header>
+<main id="main">
+<section>
+<p class="kicker">Final project brief</p>
+<h1>The campus <em>guide</em></h1>
+<p class="intro">Help a new student choose a place on campus and find it again. Use fictional stop data or public information you can credit.</p>
+<h2>Build the core journey</h2>
+<ol>
+<li>Browse at least six stops. Filter them by name, handle a search with no results and let the user clear the filter.</li>
+<li>Open a stop and return to the filtered list. Offer a captioned, user-controlled photo tour with accessible labels.</li>
+<li>Save a favorite and retrieve it after closing and reopening the app. Recover gracefully if its stop is removed.</li>
+<li>Load stop data asynchronously. Provide loading, empty and error states and demonstrate recovery from a failed load.</li>
+</ol>
+<h2 id="checkpoints">Project checkpoints</h2>
+<ul>
+<li><a href="modules.html#w04">Week 4 · Proposal and model</a> — 4 points for a model with stable IDs and readable labels, 3 for sketches showing how the screens connect, and 3 for a proposal defining the user, task and scope.</li>
+<li><a href="modules.html#w08">Week 8 · Input prototype</a> — 4 points for saving and reopening a valid note, 3 for handling invalid input and cancellation, and 3 for a report comparing expected and observed results.</li>
+<li><a href="modules.html#w14">Week 14 · Usability revision</a> — 4 points for an accessible, captioned tour with media credits, 3 for a memo identifying a problem observed during testing, and 3 for evidence showing how the revision addressed it.</li>
+<li><a href="modules.html#w15">Week 15 · Release candidate</a> — 4 points for executable unit and widget tests with results, 3 for the mobile and second-size test matrix, and 3 for documenting a defect, fix and retest.</li>
+</ul>
+<h2 id="rubric">Final project rubric · 50 points</h2>
+<p>Each criterion earns 10 points when all listed evidence is reproducible, 5 when some evidence is reproducible, or 0 when none is demonstrated. The final score measures the integrated app and its handoff in Week 16.</p>
+<dl class="rubric">
+<dt>Dart logic and data</dt>
+<dd>Stop objects use stable IDs. Search and validation handle empty or invalid data. A unit test verifies a boundary.</dd>
+<dt>Navigation and state</dt>
+<dd>The selected stop matches its detail screen, Back preserves the query, and a favorite survives relaunch.</dd>
+<dt>Multimedia and accessibility</dt>
+<dd>Images have credits and equivalent text, controls have meaningful labels, and enlarged text remains usable on a phone.</dd>
+<dt>Testing and recovery</dt>
+<dd>A widget test covers an interaction. The test matrix records mobile and second-size results, a failed load, a retry and one defect retest.</dd>
+<dt>Technical communication</dt>
+<dd>A classmate can run the project from the setup guide. The demo traces one design choice to code, and the reflection uses test evidence to justify a revision.</dd>
+</dl>
+<h2>Final handoff</h2>
+<p>Submit source with assets and dependency files, a README with the Flutter version, target and run steps, your test matrix, credits, a three-minute demo and a 250-word reflection. In the reflection, explain one design tradeoff, cite evidence and identify the next change you would make.</p>
+</section>
+</main>
+<footer>City Colleges of Chicago <span>CIS 114 · Mobile Application Development</span></footer></body></html>
