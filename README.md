@@ -2,6 +2,10 @@
 
 Open [the course home](index.html) in a browser. The [weekly workbook](modules.html) pairs readings with original lab briefs and submission evidence. The [project brief](project.html) covers checkpoints, the final handoff and a criterion-based rubric.
 
+## Class slides
+
+Each week has two student PowerPoints in `slides/`, one for each meeting. The weekly workbook links to both. Keep instructor decks, answer keys and presenter notes outside this public repository.
+
 ## Instructor review
 
 The draft assumes 16 instructional weeks. Confirm pacing against the section calendar. Students must obtain the textbook before the first reading. The [grading breakdown](index.html#grading) assigns 55% to 11 weekly labs, 20% to four checkpoints and 25% to the final project. Provide the section syllabus, due dates, submission location, contact details and local policies before teaching.

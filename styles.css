@@ -43,6 +43,10 @@ dd { margin:0; }
 .week summary { padding:1rem .4rem; font-size:1.15rem; font-weight:650; }
 .week small { color:#415f75; margin-right:1rem; }
 .brief { padding:.35rem clamp(1rem,4vw,3rem) 1rem; background:#eaf1f6; }
+.slides { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; }
+.slides a { background:white; padding:1rem 1.25rem; border-radius:.5rem; border:1px solid var(--line); font-weight:650; text-decoration:none; }
+.slides span { display:block; color:#385469; font-size:.9rem; font-weight:500; }
+.slides a:hover,.slides a:focus-visible { border-color:var(--blue); text-decoration:underline; }
 li { padding:.35rem 0; }
 .rubric dt { margin-top:1rem; font-weight:700; }
 footer { padding:2rem 0; color:#415967; font-size:.9rem; }
