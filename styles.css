@@ -56,3 +56,17 @@ footer { padding:2rem 0; color:#415967; font-size:.9rem; }
 @media(max-width:760px) { .hero,.grid { grid-template-columns:1fr; gap:1.5rem; } nav,nav div { gap:.8rem; } .demo { max-width:28rem; width:100%; } }
 @media(max-width:450px) { .facts { gap:.35rem; } .facts div { padding:.6rem; } .facts dd { font-size:1.15rem; } .week small { display:block; } }
 @media print { .demo,header,footer,.button,.secondary { display:none; } section { padding:1rem 0; } }
+
+.handbook section {padding:2.3rem 0}
+.handbook article,.handbook .grid>* {min-width:0}
+.handbook figure {margin:1.25rem 0}
+.handbook img {max-width:100%;height:auto;display:block;border:1px solid var(--line)}
+.handbook figcaption {font-size:.92rem;margin:.4rem 0}
+.handbook label {display:block;padding:.4rem 0}
+.handbook input {accent-color:var(--blue)}
+.handbook pre {background:var(--ink);color:white;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;border-radius:.4rem}
+.handbook code,.brief {overflow-wrap:anywhere}
+.extras {border-top:1px solid var(--line);padding:1rem 0}
+.extras summary {color:var(--blue);font-size:1rem;padding:.55rem 0}
+.brief .homework {padding:1rem 0;border:none}
+@media(max-width:600px){nav div {gap:.45rem 1rem}.handbook h1 {font-size:2.6rem}}
